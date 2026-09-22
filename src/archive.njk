@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: Archive — The Small Space Edit
+permalink: /archive/index.html
+---
+<section class="archive wrap">
+  <h1>Every pick we've featured</h1>
+  <p class="archive-count">{{ collections.pick.length }} pick{{ "s" if collections.pick.length != 1 }} and counting.</p>
+
+  {% for pick in collections.pick | reverse %}
+  <div class="pick archive-row">
+    <span class="pick-date">{{ pick.data.date | readableDate }}</span>
+    <img class="pick-photo" src="{{ pick.data.image }}" alt="{{ pick.data.title }}">
+    <div class="pick-body">
+      <h3>{{ pick.data.title }}</h3>
+      <p>{{ pick.data.blurb }}</p>
+    </div>
+    <div class="pick-buy">
+      <span class="pick-price">{{ pick.data.price }}</span>
+      <a class="btn" href="{{ pick.data.link }}" rel="sponsored noopener" target="_blank">Check the price</a>
+    </div>
+  </div>
+  {% endfor %}
+</section>

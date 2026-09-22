@@ -1,59 +1,95 @@
 # The Small Space Edit — site
 
-One file, no build step: `index.html` is the entire site.
+A static site built with [Eleventy](https://www.11ty.dev/). Every pick is
+its own small file under `src/picks/`. Nothing is ever overwritten:
 
-## Updating content (copy, paste, commit, push)
+- The **homepage** shows the 3 most recent picks.
+- The **`/archive/`** page lists every pick ever published, newest first.
+  It grows automatically as you add files — there's nothing to move or
+  copy between "current" and "old".
 
-Open `index.html` in any text editor.
+## Adding a pick by hand
 
-**To add or edit a pick:** find the block that starts with
-`<!-- PICK START -->` and ends with `<!-- PICK END -->`. Copy the whole
-block, paste it where you want the new one, then just edit the text:
-- `[Product name]`
-- `[One line on why this made the list]`
-- `[$XX]`
-- the `href="#"` on the "Check the price" button — replace with your
-  tagged redirect link once the redirector is set up (see the main
-  project checklist, Phase 6)
-- swap the dashed placeholder box for `<img src="..." alt="...">` once
-  you have a real product photo
+Copy any file in `src/picks/` to a new filename (convention:
+`YYYY-MM-DD-short-slug.md`), then edit the frontmatter:
 
-Renumber the `<span class="pick-num">` values (01, 02, 03...) if you
-reorder or add picks.
+```yaml
+---
+tags: pick
+permalink: false
+title: "Over-the-door shoe organizer"
+price: "$14"
+blurb: "Fits 24 pairs, zero screws, works on any standard door."
+image: "/img/placeholder-pick.svg"
+link: "#"
+date: 2026-09-29
+---
+```
 
-**To change headline, hero copy, or footer text:** just edit the text
-directly — it's plain HTML, no template syntax.
+- `link` — replace with your tagged redirect link once the redirector
+  is set up (main project checklist, Phase 6). Leave as `#` until then.
+- `image` — replace with a real photo path (drop the file in `src/img/`)
+  once you have one; leave the placeholder otherwise.
+- `permalink: false` — keep this on every pick file. It means the pick
+  only feeds the homepage/archive lists and doesn't also generate its
+  own standalone page.
 
-Then, from a terminal in this folder:
-
+Then:
 ```
 git add -A
-git commit -m "update picks"
+git commit -m "add pick: over-the-door shoe organizer"
 git push
 ```
+Pushing to `main` triggers the GitHub Actions workflow, which builds
+the site and deploys it. No manual build step, no separate "publish"
+button — the push (or a merged PR, see below) *is* the publish.
 
-That's the whole update loop.
+## The agent-draft workflow ("click publish")
+
+This is the pattern to wire an agent (n8n, Claude, whatever) into:
+
+1. The agent creates a new branch, adds one new file under
+   `src/picks/` following the format above, and opens a **pull
+   request** against `main` (via the GitHub API — this needs a
+   GitHub personal access token with repo permissions, stored as a
+   credential in whatever's driving the agent).
+2. You open the PR on GitHub. The diff shows exactly one new file —
+   easy to read, easy to catch a bad price or a broken link before
+   it goes live.
+3. You click **Merge pull request**. That's the entire "publish"
+   action. The merge triggers the Actions workflow, which builds and
+   deploys automatically.
+
+Nothing touches the live site until you merge. If a draft's wrong,
+you close the PR or ask the agent to push a fix to the same branch
+before merging.
+
+## Local preview
+
+```
+npm install
+npm run serve
+```
+Opens a local preview with live reload as you edit.
 
 ## First-time deploy (GitHub Pages)
 
-1. Create a new **empty** repository on GitHub (no README, no
-   .gitignore — this folder already has its own git history).
-2. In this folder, run:
+1. Create a new **empty** GitHub repository (no README/.gitignore —
+   this folder already has its own git history).
+2. From this folder:
    ```
    git remote add origin https://github.com/<your-username>/<repo-name>.git
    git branch -M main
    git push -u origin main
    ```
-3. On GitHub: repo → **Settings → Pages** → under "Build and
-   deployment", set **Source** to "Deploy from a branch", branch
-   `main`, folder `/ (root)`. Save.
-4. Under **Settings → Pages → Custom domain**, enter
-   `thesmallspaceedit.site` and save. GitHub will detect the `CNAME`
-   file already in this repo and use it.
+3. Repo → **Settings → Pages** → under "Build and deployment", set
+   **Source** to **GitHub Actions** (not "Deploy from a branch" — the
+   workflow in `.github/workflows/deploy.yml` handles the build).
+4. The first push already ran the workflow (Actions tab). Once it
+   finishes, go to **Settings → Pages → Custom domain**, enter
+   `thesmallspaceedit.site`, and save.
 
 ## DNS (at your domain registrar, not GitHub)
-
-Add these records for `thesmallspaceedit.site`:
 
 | Type | Host | Value |
 |------|------|-------|
@@ -62,12 +98,11 @@ Add these records for `thesmallspaceedit.site`:
 | A | @ | 185.199.110.153 |
 | A | @ | 185.199.111.153 |
 
-DNS can take anywhere from a few minutes to a few hours to propagate.
-Once it does, back in GitHub Pages settings, tick **Enforce HTTPS**
-(it may be greyed out until DNS resolves — check back if so).
+Can take minutes to hours to propagate. Once it resolves, tick
+**Enforce HTTPS** in Pages settings if it wasn't auto-enabled.
 
 ## After the site is live
 
-This is the point where, per the main checklist: verify the domain in
-Meta Business Manager (Brand Safety → Domains), then create the Meta
-Pixel and install it in the `<head>` of `index.html`.
+Verify the domain in Meta Business Manager (Brand Safety → Domains),
+then create the Meta Pixel and add it to `src/_includes/base.njk`
+(inside `<head>`) so it applies to every page.

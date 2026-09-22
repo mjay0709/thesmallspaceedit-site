@@ -1,0 +1,68 @@
+---
+layout: base.njk
+title: The Small Space Edit
+---
+<section class="hero wrap">
+  <div>
+    <h1>Everything here fits in a small space, and a rental agreement.</h1>
+    <p>New, renter-safe picks every Monday. Tested for apartments, dorms, and anywhere a landlord says no to drilling.</p>
+    <a class="btn" href="#picks">Browse this week's picks</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="170" height="120" fill="#33513A" fill-opacity="0.10" stroke="#1C231D" stroke-width="1"/>
+      <rect x="170" y="0" width="130" height="120" fill="#33513A" fill-opacity="0.22" stroke="#1C231D" stroke-width="1"/>
+      <rect x="0" y="120" width="100" height="180" fill="#33513A" fill-opacity="0.16" stroke="#1C231D" stroke-width="1"/>
+      <rect x="100" y="120" width="120" height="100" fill="#33513A" fill-opacity="0.30" stroke="#1C231D" stroke-width="1"/>
+      <rect x="220" y="120" width="80" height="180" fill="#33513A" fill-opacity="0.12" stroke="#1C231D" stroke-width="1"/>
+      <rect x="100" y="220" width="120" height="80" fill="#33513A" fill-opacity="0.20" stroke="#1C231D" stroke-width="1"/>
+    </svg>
+  </div>
+</section>
+
+<section class="value-strip">
+  <ul>
+    <li>Renter-friendly, no drilling</li>
+    <li>Under $50 average</li>
+    <li>New picks every Monday</li>
+  </ul>
+</section>
+
+<section class="picks" id="picks">
+  <div class="wrap">
+    <h2>This week's top 3</h2>
+    <p>Ranked by what our team would actually buy again.</p>
+
+    {% set latest = collections.pick | reverse %}
+    {% for pick in latest %}
+    {% if loop.index <= 3 %}
+    <div class="pick">
+      <span class="pick-num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+      <img class="pick-photo" src="{{ pick.data.image }}" alt="{{ pick.data.title }}">
+      <div class="pick-body">
+        <h3>{{ pick.data.title }}</h3>
+        <p>{{ pick.data.blurb }}</p>
+      </div>
+      <div class="pick-buy">
+        <span class="pick-price">{{ pick.data.price }}</span>
+        <a class="btn" href="{{ pick.data.link }}" rel="sponsored noopener" target="_blank">Check the price</a>
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    <p class="archive-link"><a href="/archive/">See every pick we've featured ({{ collections.pick.length }} so far)</a></p>
+  </div>
+</section>
+
+<section class="capture" id="guide">
+  <div class="wrap">
+    <h2>Get the free buying guide before you shop</h2>
+    <p>One email a week: the picks, the skips, and what's on sale.</p>
+    <form action="#" method="post">
+      <label class="visually-hidden" for="guide-email">Email address</label>
+      <input id="guide-email" name="email" type="email" placeholder="you@email.com" required>
+      <button class="btn" type="submit">Send it to me</button>
+    </form>
+  </div>
+</section>

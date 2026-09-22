@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="Renter-friendly picks for small apartments and dorms. No drilling required.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<nav class="wrap">
+  <a href="/" class="wordmark">The Small Space Edit</a>
+  <div class="nav-links">
+    <a href="/#picks">This week's picks</a>
+    <a href="/archive/">Archive</a>
+    <a href="/#guide">Buying guide</a>
+  </div>
+</nav>
+
+{{ content | safe }}
+
+<footer class="wrap">
+  <p>As an Amazon Associate and affiliate partner, The Small Space Edit earns from qualifying purchases at no extra cost to you.</p>
+  <span>&copy; <span id="year"></span> The Small Space Edit. All rights reserved.</span>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
