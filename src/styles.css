@@ -116,6 +116,9 @@ nav.wrap{
 footer{padding-block:44px;text-align:center;}
 footer p{font-size:13px;color:var(--ink-soft);max-width:60ch;margin:0 auto 10px;}
 footer span{font-size:13px;color:var(--ink-soft);}
+.footer-social{display:flex;justify-content:center;gap:24px;margin:18px 0 14px;font-size:14px;}
+.footer-social a{text-decoration:none;color:var(--forest);font-weight:600;}
+.footer-social a:hover{color:var(--forest-deep);}
 
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;padding-block:40px 56px;}
