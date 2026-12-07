@@ -106,3 +106,20 @@ Can take minutes to hours to propagate. Once it resolves, tick
 Verify the domain in Meta Business Manager (Brand Safety → Domains),
 then create the Meta Pixel and add it to `src/_includes/base.njk`
 (inside `<head>`) so it applies to every page.
+
+## Programmatic guide pages
+
+Guides under `/guides/` are generated from `src/_data/combos.json` (one entry
+= one page) through `src/guides/guide.njk`. The Amazon tag lives in
+`src/_data/site.json`.
+
+- `npm run check` runs the quality gates in `scripts/check-pseo.js`: word
+  minimums, unique slug/title/description, no placeholder text, a cap on
+  text similarity between pages, tagged Amazon links, disclosure and valid
+  JSON-LD in the built output.
+- CI runs the checks before and after the build, so a failing batch never
+  deploys.
+- To add a guide, append an entry to `combos.json` with text written for
+  that exact room and need. Do not copy another entry and swap words.
+- The site is currently `noindex` (see `src/_includes/base.njk`). Remove
+  that tag once real picks replace the placeholders on the homepage.

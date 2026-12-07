@@ -1,0 +1,56 @@
+---
+layout: base.njk
+pagination:
+  data: combos
+  size: 1
+  alias: combo
+permalink: "/guides/{{ combo.slug }}/index.html"
+eleventyComputed:
+  title: "{{ combo.title }} | {{ site.name }}"
+  description: "{{ combo.description }}"
+---
+<article class="guide wrap">
+  <p class="guide-kicker"><a href="/guides/">Guides</a> / {{ combo.room }}</p>
+  <h1>{{ combo.title }}</h1>
+  <p class="guide-intro">{{ combo.intro }}</p>
+
+  <h2>What to know before you buy</h2>
+  <ul class="guide-tips">
+    {% for tip in combo.tips %}<li>{{ tip }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Picks worth looking at</h2>
+  <p class="guide-note">These are product types, each linking to current Amazon listings so you can compare sizes, reviews and prices yourself.</p>
+  <ol class="guide-products">
+    {% for p in combo.products %}
+    <li>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.why }}</p>
+      <a class="btn" href="https://www.amazon.com/s?k={{ p.query | urlencode }}&amp;tag={{ site.amazonTag }}" rel="sponsored nofollow noopener" target="_blank">See options on Amazon</a>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <h2>Common questions</h2>
+  {% for f in combo.faq %}
+  <details class="guide-faq">
+    <summary>{{ f.q }}</summary>
+    <p>{{ f.a }}</p>
+  </details>
+  {% endfor %}
+
+  <p class="guide-disclosure">As an Amazon Associate, {{ site.name }} earns from qualifying purchases at no extra cost to you.</p>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": {{ combo.title | dump | safe }},
+  "itemListElement": [
+    {% for p in combo.products %}{ "@type": "ListItem", "position": {{ loop.index }}, "name": {{ p.name | dump | safe }} }{{ "," if not loop.last }}
+    {% endfor %}
+  ]
+}
+</script>
