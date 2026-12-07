@@ -87,6 +87,15 @@ if (fs.existsSync(siteDir)) {
   }
 }
 
+// Homepage picks: real content, tagged Amazon links, no hand-typed prices.
+const picksDir = path.join(__dirname, "../src/picks");
+for (const f of fs.readdirSync(picksDir).filter((n) => n.endsWith(".md"))) {
+  const t = fs.readFileSync(path.join(picksDir, f), "utf8");
+  if (/\[[^\]]*\]/.test(t.replace(/^---[\s\S]*?---/, (m) => m.replace(/tags:.*/, "")))) errors.push(`${f}: contains placeholder text`);
+  if (!t.includes(`tag=${site.amazonTag}`)) errors.push(`${f}: link missing Amazon tag`);
+  if (/^price:/m.test(t)) errors.push(`${f}: remove hand-typed price (Amazon policy)`);
+}
+
 if (errors.length) {
   console.error(`\nFAILED: ${errors.length} problem(s)\n` + errors.map((e) => "  - " + e).join("\n"));
   process.exit(1);
