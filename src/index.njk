@@ -5,7 +5,7 @@ title: The Small Space Edit
 <section class="hero wrap">
   <div>
     <h1>Everything here fits in a small space, and a rental agreement.</h1>
-    <p>New, renter-safe picks every Monday. Tested for apartments, dorms, and anywhere a landlord says no to drilling.</p>
+    <p>Renter-friendly picks for apartments, dorms, and anywhere a landlord says no to drilling.</p>
     <a class="btn" href="#picks">Browse this week's picks</a>
   </div>
   <div class="hero-art" aria-hidden="true">
@@ -23,15 +23,15 @@ title: The Small Space Edit
 <section class="value-strip">
   <ul>
     <li>Renter-friendly, no drilling</li>
-    <li>Under $50 average</li>
-    <li>New picks every Monday</li>
+    <li>Easy to take with you when you move</li>
+    <li>New guides added every week</li>
   </ul>
 </section>
 
 <section class="picks" id="picks">
   <div class="wrap">
-    <h2>This week's top 3</h2>
-    <p>Ranked by what our team would actually buy again.</p>
+    <h2>Top 3 picks</h2>
+    <p>Widely used, easy to install without tools, and easy to remove when you leave.</p>
 
     {% set latest = collections.pick | reverse %}
     {% for pick in latest %}
@@ -44,7 +44,6 @@ title: The Small Space Edit
         <p>{{ pick.data.blurb }}</p>
       </div>
       <div class="pick-buy">
-        <span class="pick-price">{{ pick.data.price }}</span>
         <a class="btn" href="{{ pick.data.link }}" rel="sponsored noopener" target="_blank">Check the price</a>
       </div>
     </div>
@@ -55,14 +54,3 @@ title: The Small Space Edit
   </div>
 </section>
 
-<section class="capture" id="guide">
-  <div class="wrap">
-    <h2>Get the free buying guide before you shop</h2>
-    <p>One email a week: the picks, the skips, and what's on sale.</p>
-    <form action="#" method="post">
-      <label class="visually-hidden" for="guide-email">Email address</label>
-      <input id="guide-email" name="email" type="email" placeholder="you@email.com" required>
-      <button class="btn" type="submit">Send it to me</button>
-    </form>
-  </div>
-</section>

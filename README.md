@@ -121,5 +121,6 @@ Guides under `/guides/` are generated from `src/_data/combos.json` (one entry
   deploys.
 - To add a guide, append an entry to `combos.json` with text written for
   that exact room and need. Do not copy another entry and swap words.
-- The site is currently `noindex` (see `src/_includes/base.njk`). Remove
-  that tag once real picks replace the placeholders on the homepage.
+- The site is indexable. Picks live in `src/picks/` and link to Amazon with the
+  tag from `site.json`. Do not type prices: Amazon's rules only allow prices
+  shown through its own tools, so the button says "Check the price".
