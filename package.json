@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "build": "eleventy",
-    "serve": "eleventy --serve"
+    "serve": "eleventy --serve",
+    "check": "node scripts/check-pseo.js",
+    "build:checked": "npm run check && eleventy && npm run check"
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1"

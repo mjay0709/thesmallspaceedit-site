@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Small space guides | The Small Space Edit
+description: Practical, renter-friendly storage guides for bathrooms, kitchens, closets and entryways in small apartments.
+permalink: /guides/index.html
+---
+<section class="guide wrap">
+  <h1>Small space guides</h1>
+  <p class="guide-intro">Room-by-room storage ideas that work in rentals: nothing here needs drilling.</p>
+  <ul class="guide-list">
+    {% for combo in combos %}
+    <li>
+      <a href="/guides/{{ combo.slug }}/">{{ combo.title }}</a>
+      <span>{{ combo.description }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
