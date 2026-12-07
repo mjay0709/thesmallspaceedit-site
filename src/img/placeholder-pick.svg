@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <rect x="1" y="1" width="398" height="398" fill="#FFFFFF" stroke="#DAD7C9" stroke-width="2" stroke-dasharray="8 8"/>
-  <text x="200" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#55594F">Add product photo</text>
-  <text x="200" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#55594F">(square, 800&#215;800px+)</text>
-</svg>

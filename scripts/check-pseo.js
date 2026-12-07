@@ -81,7 +81,7 @@ if (fs.existsSync(siteDir)) {
     const links = [...html.matchAll(/href="(https:\/\/www\.amazon\.com\/[^"]+)"/g)].map((m) => m[1]);
     if (links.length < c.products.length) err(c, "fewer Amazon links than products");
     links.forEach((l) => !l.includes(`tag=${site.amazonTag}`) && err(c, `Amazon link without tag: ${l}`));
-    if (!/Amazon Associate/.test(html)) err(c, "affiliate disclosure missing");
+    if (!html.includes("As an Amazon Associate I earn from qualifying purchases.")) err(c, "required Amazon Associates statement missing");
     const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     try { JSON.parse(ld[1]); } catch { err(c, "invalid JSON-LD"); }
   }
@@ -94,6 +94,16 @@ for (const f of fs.readdirSync(picksDir).filter((n) => n.endsWith(".md"))) {
   if (/\[[^\]]*\]/.test(t.replace(/^---[\s\S]*?---/, (m) => m.replace(/tags:.*/, "")))) errors.push(`${f}: contains placeholder text`);
   if (!t.includes(`tag=${site.amazonTag}`)) errors.push(`${f}: link missing Amazon tag`);
   if (/^price:/m.test(t)) errors.push(`${f}: remove hand-typed price (Amazon policy)`);
+}
+
+// Site-wide: trust pages exist and carry the required statement; pick images exist.
+for (const p of ["about", "disclosure", "privacy"]) {
+  const f = path.join(__dirname, "../_site", p, "index.html");
+  if (fs.existsSync(path.join(__dirname, "../_site")) && !fs.existsSync(f)) errors.push(`/${p}/ page missing from build output`);
+}
+for (const f of fs.readdirSync(picksDir).filter((n) => n.endsWith(".md"))) {
+  const m = fs.readFileSync(path.join(picksDir, f), "utf8").match(/^image:\s*"([^"]+)"/m);
+  if (!m || !fs.existsSync(path.join(__dirname, "../src", m[1]))) errors.push(`${f}: image file missing`);
 }
 
 if (errors.length) {
