@@ -182,5 +182,97 @@
         "a": "Yes, a slim shoe cabinet with a flat top can double as a place to sit briefly and drop a bag, and takes less floor than a bench."
       }
     ]
+  },
+  {
+    "slug": "living-room-cord-control",
+    "room": "Living Room",
+    "need": "Cord and cable control",
+    "title": "Hide Living Room Cords Without Drilling",
+    "description": "Tame TV, router and lamp cords in a rented living room with removable clips, stick-on covers and a cable box, without cutting or drilling the wall.",
+    "intro": "The living room collects more wires than any other spot in a small home: television, streaming box, router, lamps, chargers and often a work laptop, all sharing one or two outlets. Opening the wall to run them inside is rarely an option for renters, so the goal is to shorten, bundle and disguise what stays outside. Unplug everything first, throw out leads that connect to nothing, and tag both ends of the rest before you route any of them.",
+    "tips": [
+      "Plan each route from the device to the outlet along furniture legs and baseboards, where a cord disappears far better than across open wall.",
+      "Never run power cords under a rug or pinch them behind a sofa, since trapped or crushed cords can overheat and become a fire risk.",
+      "Leave a little slack behind the television stand or console, so pulling the furniture out to clean does not yank plugs or ports loose.",
+      "Plug one power strip straight into the wall rather than chaining strips together, and keep it somewhere you can still reach its switch."
+    ],
+    "products": [
+      {
+        "name": "Paintable stick-on cord cover",
+        "why": "A flat channel that sticks along the wall or baseboard and hides a run of cable. Paint only if your lease allows, or match the color.",
+        "query": "adhesive cord cover wall paintable renters"
+      },
+      {
+        "name": "Cable management box",
+        "why": "Holds a power strip and the tangle of plugs inside one lidded box, so the pile beside the TV stand reads as a single tidy object.",
+        "query": "cable management box power strip cover"
+      },
+      {
+        "name": "Adhesive cable clips",
+        "why": "Small stick-on guides that keep a single lamp or charger lead running along a table edge instead of sliding onto the floor.",
+        "query": "adhesive cable clips removable"
+      },
+      {
+        "name": "Cable sleeve or reusable ties",
+        "why": "Gathers several wires dropping from the television into one line, and can be opened again when you add or swap a device.",
+        "query": "cable sleeve reusable hook and loop cord ties"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I hide TV cords if the television sits on a stand?",
+        "a": "Yes. Bundle them into one drop behind the screen, fasten it to the back of a stand leg, and tuck the power strip into a box."
+      },
+      {
+        "q": "Where should the router go so its cords stay out of sight?",
+        "a": "Keep it out in the open for signal and airflow, such as on a shelf, and hide only the cables leading to it rather than boxing the router in."
+      }
+    ]
+  },
+  {
+    "slug": "dorm-room-under-bed-storage",
+    "room": "Dorm Room",
+    "need": "Under-bed storage",
+    "title": "Dorm Room Under-Bed Storage Ideas",
+    "description": "Make the space under a dorm bed work: how to measure clearance, when risers make sense, and which bins, drawers and bags suit a shared room.",
+    "intro": "In a dorm, the area beneath your mattress is often the largest piece of storage you control, especially when the closet is narrow and half the floor belongs to a roommate. It works best when you treat it like a chest of drawers instead of a place to shove things. Before move-in shopping, find out what bed your hall provides, whether its height adjusts, and what the housing office says about lofts and risers, because rules differ between buildings.",
+    "tips": [
+      "Measure from the floor to the lowest part of the bed frame, not the mattress, and allow for wheels, handles and lids when comparing containers.",
+      "Put weekly items such as extra towels and snacks near the open side, and push out-of-season clothes toward the wall or headboard.",
+      "Keep a gap around any heater, outlet or power strip near the bed, and do not pack soft items tightly against them.",
+      "Choose containers you can carry down a stairwell when full, since move-out day often means crowded elevators and a long walk to the car."
+    ],
+    "products": [
+      {
+        "name": "Rolling under-bed bins",
+        "why": "Wheels let you pull the whole bin out from one side without dragging it, which helps when the bed sits in a corner.",
+        "query": "under bed storage containers with wheels dorm"
+      },
+      {
+        "name": "Zippered fabric storage bags",
+        "why": "Soft sides squeeze into low gaps and suit bulky bedding or sweaters, then fold down to almost nothing once the season changes.",
+        "query": "under bed storage bags with zipper clear window"
+      },
+      {
+        "name": "Bed risers",
+        "why": "Lift the frame to open taller storage underneath. Use them only if housing permits, the frame's legs fit, and the listed rating covers you.",
+        "query": "bed risers heavy duty dorm"
+      },
+      {
+        "name": "Under-bed shoe organizer",
+        "why": "Gives each pair its own slot in one flat case, so shoes stop spreading across the shared floor and are easy to find.",
+        "query": "under bed shoe storage organizer"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are bed risers allowed in dorm rooms?",
+        "a": "It depends on the school and sometimes the building. Check the housing rules or ask a resident advisor before buying or installing any."
+      },
+      {
+        "q": "What should not go under a dorm bed?",
+        "a": "Skip open food, damp laundry and anything you cannot replace, since the space is hard to inspect and can collect dust or moisture."
+      }
+    ]
   }
 ]
