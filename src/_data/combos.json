@@ -274,5 +274,97 @@
         "a": "Skip open food, damp laundry and anything you cannot replace, since the space is hard to inspect and can collect dust or moisture."
       }
     ]
+  },
+  {
+    "slug": "studio-apartment-hidden-storage",
+    "room": "Studio Apartment",
+    "need": "Hidden storage",
+    "title": "Studio Apartment Hidden Storage Ideas",
+    "description": "Tuck things out of sight in a one-room studio: furniture that doubles as storage, covered shelving and under-furniture tricks that keep the main room calm.",
+    "intro": "In a studio, everything you own shares one room with your bed, your sofa and your dinner table, so clutter is visible from every angle. Hidden storage helps because closed doors, lids and skirts turn a pile of belongings into a calm surface. The goal is not to own less overnight but to give each category a home that looks like furniture. Start by noticing which items you actually see from the bed and the door, then hide those first.",
+    "tips": [
+      "Look for furniture with a second job, such as an ottoman with a lift-off lid or a bench with a bin inside, so seating also swallows blankets and shoes.",
+      "Hang a floor-length curtain or fabric panel across an open shelf or corner so spare supplies disappear behind one soft, washable surface.",
+      "Use the gap beneath the sofa or bed for flat lidded boxes, and label the ends so you can find items without pulling everything out.",
+      "Keep the sleeping zone nearly empty at night by giving pillows, throws and laundry a closed container that sits within arm's reach of the bed."
+    ],
+    "products": [
+      {
+        "name": "Storage ottoman with lid",
+        "why": "Works as a footrest or extra seat while the hollow inside holds blankets, board games or off-season accessories out of sight in the living area.",
+        "query": "storage ottoman with lid small apartment"
+      },
+      {
+        "name": "Bed skirt for under-bed storage",
+        "why": "A skirt hangs from the box spring or frame and hides boxes underneath, which makes a cluttered bed edge look like one tidy line.",
+        "query": "bed skirt tailored for storage under bed"
+      },
+      {
+        "name": "Closed-door cube shelf inserts",
+        "why": "Fabric or hard-sided drawers and doors fit into a standard cube shelf and hide what sits on each level, so a room divider feels less busy.",
+        "query": "cube storage bins with lids for shelf"
+      },
+      {
+        "name": "Tension rod with curtain",
+        "why": "A spring-loaded rod fits inside a niche or between two walls without drilling, letting a curtain cover shelving or a rack of belongings.",
+        "query": "tension curtain rod no drill for closet or alcove"
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I hide storage in a studio without making it feel smaller?",
+        "a": "Pick pieces in the same color family as your walls and keep surfaces mostly clear, because a few quiet, matching containers read as less visual noise than many different ones."
+      },
+      {
+        "q": "What is the easiest hidden storage to add in a rental?",
+        "a": "Anything that needs no installation, like lidded ottomans, bed skirts and curtains on tension rods, since you can take it with you and nothing marks the walls."
+      }
+    ]
+  },
+  {
+    "slug": "balcony-renter-friendly-decor",
+    "room": "Balcony",
+    "need": "Renter-friendly decor",
+    "title": "Small Balcony Renter-Friendly Decor Ideas",
+    "description": "Turn a small rented balcony into a usable corner with rugs, lights, plants and seating that need no drilling and are easy to pack up when your lease ends.",
+    "intro": "A balcony can feel like a bonus room when you rent, yet leases often limit what you may attach to rails, walls and floors. Good balcony decor for renters sits on top of the space instead of changing it: layered pieces you can lift, fold and carry out. Because the area is exposed to sun, rain and wind, durability matters more here than indoors. Read your lease and building rules first, then decide what the space is for, whether that is morning coffee, plants or a spot to sit after work.",
+    "tips": [
+      "Check your lease and any building rules about rail-mounted items, grills and open flames before buying, because many complexes restrict what may hang from or burn on a balcony.",
+      "Lay an outdoor rug made for weather exposure over the floor so the space feels like a room, and lift it occasionally so water does not sit underneath.",
+      "Choose foldable or stackable seating and keep cushions in a lidded deck box or indoors, since folding pieces tuck away when you need the floor space.",
+      "Use battery or solar string lights for warm evening light instead of running an extension cord through a door or window frame."
+    ],
+    "products": [
+      {
+        "name": "Outdoor rug",
+        "why": "Made for weather exposure, it adds color and a softer surface underfoot, and it covers worn or stained concrete without any installation.",
+        "query": "outdoor rug for small balcony weather resistant"
+      },
+      {
+        "name": "Folding bistro chairs and table",
+        "why": "A slim set folds flat against the wall when not in use, so a narrow balcony can still hold seating for two without blocking the door.",
+        "query": "folding balcony bistro set small space"
+      },
+      {
+        "name": "Solar or battery string lights",
+        "why": "They add evening atmosphere with no outlet or wiring, which suits a space where cords and open flames may not be allowed.",
+        "query": "solar string lights outdoor balcony"
+      },
+      {
+        "name": "Railing planters with hooks",
+        "why": "Planters made to rest on or hook over a rail free up floor space for plants, but check your lease and the product listing for how they attach.",
+        "query": "balcony railing planter box hanging"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can renters use plants on a balcony?",
+        "a": "Usually yes, with pots that have saucers so water does not drip onto neighbors below, but read your lease and building rules since some limit rail planters or hanging items."
+      },
+      {
+        "q": "How do I make a balcony feel private without drilling?",
+        "a": "Try freestanding screens, tall planters or outdoor-rated privacy panels that attach with zip ties or clips where your rules allow, and avoid anything that blocks emergency access."
+      }
+    ]
   }
 ]
